@@ -4,9 +4,14 @@
 // Make a unique ID. cypto.randomUUID() only works on  secure pages (https 
 // or localhost), so we fall back to a simple random ID when it is missing 
 function makeId() {
+    // uses mordern built-in crypto.randomUUID(). The but last return is a fallback for 
+    // browsers that don't have it. It builds an ID from two parts joined with +
     if (crypto.randomUUID)
         return crypto.randomUUID();
 
+    // Date.now() gives the current time as a big number
+    // toString(36) rewrites it using base 36, 
+    // which uses digits 0-9 and letters a-z
     return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 }
 
