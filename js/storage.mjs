@@ -1,3 +1,35 @@
+// Saves and loads data in the browser's localStorage.
+
+
+// Make a unique ID. cypto.randomUUID() only works on  secure pages (https 
+// or localhost), so we fall back to a simple random ID when it is missing 
+function makeId() {
+    if (crypto.randomUUID)
+        return crypto.randomUUID();
+
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+// Bookings
+export function getBookings() {
+    return JSON.parse(localStorage.getItem("bookings")) || [];
+}
+
+// Save a new booking. booking is an object with customer's choices
+export function saveBooking(booking) {
+    const bookings = getBookings();
+    bookings.push({ id: makeId(), ...booking });    // add a unique ID to the booking
+    localStorage.setItem("bookings", JSON.stringify(bookings));
+}
+
+// Remove a booking by its ID (keeps every booking except that one)
+export function cancelBooking(id) {
+    // filter() keeps every closure Except the one with this ID.
+    const remaining = getBookings().filter((booking) => booking.id !== id);
+    localStorage.setItem("bookings", JSON.stringify(remaining));
+}
+
+
 //Closures: days when the shop or a Barber is not working
 
 // get all saved closures (or empty list if none exist yet)
@@ -9,7 +41,7 @@ export function getClosures() {
 export function addClosure (date, barberId, reason) {
     const closures = getClosures();
     closures.push({
-        id: crypto.randomUUID(),    // a unique id made by the browser
+        id: makeId(),    // a unique id made by the browser
         date: date,
         barberId: barberId,     // all or one barbers's ID
         reason: reason
