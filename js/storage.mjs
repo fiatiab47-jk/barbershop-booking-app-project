@@ -62,7 +62,7 @@ export function removeClosure(id) {
 }
 
 // Find a closure for a date. It matches when the closure is for the whole
-// shop, or for the barber the client chose. Return the closure or undefined
+// shop, or for the barber the client choose. Return the closure or undefined
 export function findClosure(date, barberId) {
     return getClosures().find((closure) =>
         closure.date === date && 
