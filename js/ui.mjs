@@ -16,8 +16,8 @@ async function loadPartial(url, selector) {
 export async function loadHeaderfooter() {
     // import.meta.url is the address of ui.mjs (inside /js/
     // "../partials/...") goes up from the /js/ to the project root, then into /partials/
-    const headerURL = new URL("../partials/header.hmtl", import.meta.ulr);
-    const footerURL = new URL("../partials/footer.hmtl", import.meta.ulr);
+    const headerURL = new URL("../partials/header.html", import.meta.url);
+    const footerURL = new URL("../partials/footer.html", import.meta.url);
 
     await  loadPartial(headerURL, "#site-header");
     await  loadPartial(footerURL, "#site-footer");
