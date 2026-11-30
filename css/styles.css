@@ -115,6 +115,29 @@ h1, h2, h3 {
     }
 }
 
+form {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    max-width: 500px;
+
+    input, select, textarea, button {
+        font: inherit;
+        padding: .6rem;
+    }
+
+    button[types="submit"] {
+        background-color: var(--gold);
+        color: var(--charcoal);
+        border: none;
+        cursor: pointer;
+    }
+}
+
+#clousure-list li {
+    margin-bottom: .4rem;
+}
+
 /* Shared footer */
 #site-footer {
     background-color: var(--charcoal);
