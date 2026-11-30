@@ -2,14 +2,25 @@
 // element that matches the selector
 async function loadPartial(url, selector) {
     const response = await fetch(url);     // request the partial file
+
+    if (!response.ok) {
+        console.error(`Could not load ${url}: ${response.status}`)
+        return;
+    }
+
     const html = await response.text();    // read it as plain text
     document.querySelector(selector).innerHTML = html;      //insert it into the page
 }
 
 // Load the shared header and footer into every page
 export async function loadHeaderfooter() {
-    await  loadPartial("../partials/header.html", "#site-header");
-    await  loadPartial("../partials/footer.html", "#site-footer");
+    // import.meta.url is the address of ui.mjs (inside /js/
+    // "../partials/...") goes up from the /js/ to the project root, then into /partials/
+    const headerURL = new URL("../partials/header.hmtl", import.meta.ulr);
+    const footerURL = new URL("../partials/footer.hmtl", import.meta.ulr);
+
+    await  loadPartial(headerURL, "#site-header");
+    await  loadPartial(footerURL, "#site-footer");
 
     highlightCurrentPage();
     // The footer exist now, so we can now fill in the dates
