@@ -37,6 +37,7 @@ body {
 main {
     /* Keeps the footer at the bottom */
     flex: 1;
+    /* margin: 0 auto; */
     /* padding: 1rem; */
 }
 

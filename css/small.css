@@ -27,5 +27,24 @@
     } 
 }
 
+/* Cards for choosing a service or barber */
+.option-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  border: 2px solid var(--charcoal);
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:has(input:checked) {          /* the chosen card gets a gold border */
+    border-color: var(--gold);
+    background-color: #fff;
+  }
+
+  .option-name { font-weight: 700; }
+}
+
 
 

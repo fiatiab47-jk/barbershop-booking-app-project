@@ -43,15 +43,15 @@
         <h1>Book Your Cut</h1>
         
         <form action="" id="booking-form">
-            <fieldset>
-                <legend>Choose a service</legend>
+            <details id="service-dropdown" class="dropdown">
+                <summary id="service-summary">1. Choose a service</summary>
                 <div id="service-options"></div>
-            </fieldset>
+            </details>
 
-            <fieldset>
-                <legend>Choose a barber</legend>
+            <details id="barber-dropdown" class="dropdown">
+                <summary id="barber-summary">2. Choose a barber</summary>
                 <div id="barber-options"></div>
-            </fieldset>
+            </details>
 
             <div>
                 <label for="booking-date">choose a date</label>
