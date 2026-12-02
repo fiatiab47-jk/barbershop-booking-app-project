@@ -1,5 +1,5 @@
 // Import headerfooter
-import { loadHeaderfooter } from "./ui.mjs";
+import { loadHeaderfooter, renderWeatherCards } from "./ui.mjs";
 import ShopApi from "./ShopApi.mjs";
 import { findClosure } from "./storage.mjs";
 import { getHoursForDate, getBarbers, getServices } from "./data.mjs";
@@ -15,6 +15,10 @@ const serviceDropdown = document.querySelector("#service-dropdown");
 const serviceSummary = document.querySelector("#service-summary");
 const barberDropdown = document.querySelector("#barber-dropdown");
 const barberSummary = document.querySelector("#barber-summary");
+// Date and Weather cards selector
+const dateInput = document.querySelector("#booking-date");
+const weatherCards = document.querySelector("#weather-cards");
+
 
 // Filled from .json files
 let services = [];
@@ -91,19 +95,32 @@ barberBox.addEventListener("change", (e) => {
 });
 
 
-// Check the chosen date for closures, holidays, and working hours
+// Check the chosen date for weather, closures, working hours and holidays
 async function updateDayInfo(date, barber) {
     const message = document.querySelector("#holiday-message");
     const timeSlots = document.querySelector("#time-slots");
 
-    // Nothing to check without a date
-    if (!date) return;
+    if (!date) return;      // Nothing to check without a date
+
+    message.textContent = "";    // clear the old message
+
+    // don't allow dates in the past (typing a date can skip the picker's limit)
+    if (date < dateInput.min) {
+        message.textContent = "Please choose today or a future date.";
+        weatherCards.innerHTML = "";
+        timeSlots.innerHTML = "";
+        return;
+    }
+
+    // Weather for the choosen day and the next two days (empty list of none)
+    const days = await api.getWeather(date);
+    renderWeatherCards(days, date, weatherCards);
 
     // - A closure blocks the day completely: show the message, hide the slots
     const closure = findClosure(date, barber?.id);  // barber may not be chosen yet
     if (closure){
-        // Show apology message on the bookings
-        //  page if closure is found for a date and a barber
+        // Show apology message on the bookings if 
+        // closure is found for a date and a barber
         message.textContent = closure.reason;
         timeSlots.innerHTML = "";   // the caller hides the time slot
         return;    
@@ -125,11 +142,25 @@ async function updateDayInfo(date, barber) {
 
 }
 
+// Find the full barber object for the chosen barber ID (or undefined)
+function getSelectedBarber() {
+    return barbers.find((barber) => barber.id === selected.barberId);
+}
+
+
+// When a date is picked, check it
+dateInput.addEventListener("change", () => {
+    selected.date = dateInput.value;
+    updateDayInfo(selected.date, getSelectedBarber());
+});
+
 // Start the page 
 async function init() {
     [services, barbers] = await Promise.all([getServices(), getBarbers()]);
     renderServices();
     renderBarbers([], "chooose a service fisrt.")
+    // blocks past dates in the picker
+    // dateInput.min = new Date().toLocaleDateString("en-CA");
 
     // Temporary check: compare the chosen ID with every barber's list
     // console.log("Chosen service ID:", selected.serviceId);

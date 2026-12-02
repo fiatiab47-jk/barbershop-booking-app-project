@@ -46,6 +46,43 @@ function setUpHamburger() {
     });
 }
 
+
+// Turn Open-Meteo's weather code number into words 
+export function describeWeather(code) {
+    if (code === 0) return "Clear sky";
+    if (code <= 3) return "Partly cloudly";
+    if (code === 45 || code === 48) return "Fog";
+    if (code >= 51 && code <= 57) return "Drizzle";
+    if (code >= 61 && code <= 67) return "Rain";
+    if (code >= 82 && code <= 82) return "Rain Showers";
+    if (code >= 95) return "Thunderstorm";
+    return "Cloudy";    // used for any code we don't list
+}
+
+// Draw one weather card per day. The day the customer picked gets a highlight.
+export function renderWeatherCards(days, selectedDate, container) {
+    if (days.length === 0) {
+        // No forecast available, so show nothing
+        container.innerHTML = "";
+        return;
+    }
+
+    container.innerHTML = days.map((day) => {
+    // "2026-11-28" becomes something like "Sat, 28 Nov" 
+        const label = new Date(`${day.date}T00:00:00`).toLocaleDateString("en-GB", {
+            weekday: "short", day:"numeric", month:"short"
+        });
+
+        return `
+            <div class="weather-card" ${day.date === selectedDate ? "selected-day" : ""}>
+                <h3>${label}</h3>
+                <p>${describeWeather(day.weatherCode)}</p>
+                <p>Max_${Math.round(day.tempMax)}° / Min_${Math.round(day.tempMin)}°C </p>
+                <p>Rain Possibility: ${day.rainChance}%</p>
+            </div>`;
+    }).join("");
+}
+
 // Hightlight the nav link for the page the user is on
 function highlightCurrentPage() {
     // get the file name from address, like "booking.html"

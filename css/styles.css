@@ -160,6 +160,35 @@ form {
     }
 }
 
+/* Weather cards for the chosen day and the next two */
+#weather-cards {
+    display: flex;
+    gap: .5rem;
+    margin: .73rem 0; 
+}
+
+.weather-card {
+    flex: 1;
+    padding: .5rem;
+    text-align: center;
+    font-size: .9rem;
+    border: 1px solid var(--charcoal);
+    border-radius: 30px;
+    letter-spacing: 1px;
+
+    h3 {margin: 0 0 0.25rem; font-size: 1rem; }
+    p {margin: .15rem 0; }
+
+    &.selected-day {
+        border-color: var(--dusty-rose);
+        background-color: #fff;
+    }
+
+}
+
+
+
+
 /* Shared footer */
 #site-footer {
     background-color: var(--charcoal);
