@@ -139,6 +139,27 @@ form {
     margin-bottom: .4rem;
 }
 
+/* Dropdown sections for choosing a service or barber */
+.dropdown {
+    /* border: 1px solid var(--charcoal); */
+    border-radius: 8px;
+    margin-bottom: 1rem;
+
+    summary {
+        padding: .75rem;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    &[open] summary {
+        border-bottom: 1px solid var(--charcoal);
+    }
+
+    > div {
+        padding: .75rem;
+    }
+}
+
 /* Shared footer */
 #site-footer {
     background-color: var(--charcoal);
