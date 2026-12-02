@@ -32,19 +32,18 @@ const selected = {serviceId: null, barberId: null, date: null, time:null};
 function serviceTemplate(service) {
     return `
         <label class="option-card">
-            <input type="radio" name="service" value="${service.id}" required>
-            <!-- condition ? value if true : value if false -->
+            <input type="radio" name="service" value="${service.id}">
             <span class="option-name">${service.name}${service.popular ? " (Popular)" : ""}</span>
             <span>${service.currency} ${service.price} | ${service.durationMinutes} min</span>
             <span>${service.description}</span>
         </label>`;
 }
 
-// One template for every service
+// One template for every barber
 function barberTemplate(barber) {
     return `
         <label class="option-card">
-            <input type="radio" name="barber" value="${barber.id}" required>
+            <input type="radio" name="barber" value="${barber.id}">
             <img src="${barber.photo}" alt="" width="80" height="80">
             <span class="option-name">${barber.name}</span>
             <span>${barber.title} | ${barber.experienceYears} years| ${barber.rating} rating</span>
@@ -80,9 +79,12 @@ serviceBox.addEventListener("change", (event) => {
 
     // Reset the barber dropdown, fill it with matching barbers, and open it
     barberSummary.textContent = "2. Choose a barber";  
-    const matches = barbers.filter((barber) => barber.services.includes(selected.serviceId));
-    renderBarbers(matches, "Sorry, no barber is avialable for this service yet.");
-    renderBarbers.open = true;
+    const matches = barbers.filter((barber) => barber.services?.includes(selected.serviceId));
+    renderBarbers(matches, "Sorry, no barber is available for this service yet.");
+    // Opens barber dropdown
+    barberDropdown.open = true;
+    // Barber was reset so, recheck the day
+    updateDayInfo(selected.date, getSelectedBarber());
 });
 
 // Remember which barber was chosen
@@ -92,6 +94,8 @@ barberBox.addEventListener("change", (e) => {
     const chosen = barbers.find((barber) => barber.id === selected.barberId);
     barberSummary.textContent = `Barber: ${chosen.name}`;
     barberDropdown.open = false;
+    // callback: Recheck the day when a barber is changed
+    updateDayInfo(selected.date, getSelectedBarber());
 });
 
 
@@ -112,7 +116,7 @@ async function updateDayInfo(date, barber) {
         return;
     }
 
-    // Weather for the choosen day and the next two days (empty list of none)
+    // Weather for the chosen day and the next two days (empty list of none)
     const days = await api.getWeather(date);
     renderWeatherCards(days, date, weatherCards);
 
@@ -135,7 +139,7 @@ async function updateDayInfo(date, barber) {
      
     // A public holiday is only a note, because the shop may still be open
     const holiday = await api.findHoliday(date);
-    // conditon ? value if true : value if false
+    // condition ? value if true : value if false
         message.textContent = holiday ? 
         `Public holiday: ${holiday.name}. We may be busy or closed.`
     : "";
@@ -158,12 +162,10 @@ dateInput.addEventListener("change", () => {
 async function init() {
     [services, barbers] = await Promise.all([getServices(), getBarbers()]);
     renderServices();
-    renderBarbers([], "chooose a service fisrt.")
+    renderBarbers([], "choose a service first.");
     // blocks past dates in the picker
-    // dateInput.min = new Date().toLocaleDateString("en-CA");
+    dateInput.min = new Date().toLocaleDateString("en-CA");
 
-    // Temporary check: compare the chosen ID with every barber's list
-    // console.log("Chosen service ID:", selected.serviceId);
-    // console.log(barbers.map((barber) => [barber.name, barber.services]));
 }
+
 init();
