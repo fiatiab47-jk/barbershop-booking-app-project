@@ -1,8 +1,8 @@
-// Import headerfooter
-import { loadHeaderfooter } from "./ui.mjs";
+// Import headerFooter
+import { loadHeaderFooter } from "./ui.mjs";
 import ShopApi from "./ShopApi.mjs";    // default
 
-loadHeaderfooter(); //Inserts shared header and 
+loadHeaderFooter(); //Inserts shared header and 
 
 
 // Create one object with the shop's location and country

@@ -186,6 +186,37 @@ form {
 
 }
 
+#time-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    .time-slot {position: relative;}
+
+    /* hide the radio but keep keyboard use */
+    .time-slot input {
+        position: absolute;
+        opacity: 0;
+    }
+    
+    .time-slot span {
+        display: block;
+        padding: .5rem .9rem;
+        border: 1.5 solid var(--charcoal);
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .time-slot input:checked + span {
+        background-color: var(--gold);
+        border-color: var(--dusty-rose)
+    } ;
+
+    .time-slot input:focus-visible + span {
+        outline: 3px solid var(--charcoal)
+    } ;
+}
+
 
 
 

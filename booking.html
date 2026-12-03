@@ -42,7 +42,7 @@
     <main>
         <h1>Book Your Cut</h1>
         
-        <form action="" id="booking-form">
+        <form id="booking-form">
             <details id="service-dropdown" class="dropdown">
                 <summary id="service-summary">1. Choose a service</summary>
                 <div id="service-options"></div>
@@ -58,7 +58,7 @@
                 <input type="date" id="booking-date" name="date" required>
                 <p id="holiday-message" aria-live="polite"></p>
                 <p id="weather-message" aria-live="polite"></p>
-                <!--  Three weather caards go here -->
+                <!--  Three weather cards go here -->
                 <div id="weather-cards"></div> 
             </div>
 
@@ -68,10 +68,10 @@
             </fieldset>
 
             <label for="customer-name">Name</label>
-            <input type="text" name="name" id="customer-name"required>
+            <input type="text" name="name" id="customer-name" autocomplete="name" required>
 
             <label for="customer-phone">Phone</label>
-            <input type="tel" name="phone" id="customer-phone" required>
+            <input type="tel" name="phone" id="customer-phone" autocomplete="tel" required>
 
             <button type="submit">Book Now</button>
         </form>

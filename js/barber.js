@@ -1,8 +1,8 @@
-import { loadHeaderfooter } from "./ui.mjs";
+import { loadHeaderFooter } from "./ui.mjs";
 import { getBarbers } from "./data.mjs";
 import { addClosure, getClosures, removeClosure } from "./storage.mjs";
 
-loadHeaderfooter();     // share header and footer
+loadHeaderFooter();     // share header and footer
 
 // Find the page elements once, so we can reuse them
 const form = document.querySelector("#closure-form");
@@ -24,7 +24,7 @@ function todayString() {
 function closedWho(barberId) {
     if (barberId === "all") return "Whole shop";
     const barber =  barbers.find((b) => b.id === barberId);
-    return barber? barber.name : "Unkown barber";
+    return barber? barber.name : "Unknown barber";
 }
 
 // Add one <option> per barber to the dropdown
@@ -51,9 +51,9 @@ function renderClosures() {
     closures.forEach((closure) => {
         const item = document.createElement("li");
         // textContent keeps anything in the reason form beng treated as HTML.
-        item.textContent =` ${closure.date} | ${closedWho(closure.barberId)} | ${closure.resason}.` 
+        item.textContent =` ${closure.date} | ${closedWho(closure.barberId)} | ${closure.reason}.` 
 
-        const removeButton = ducument.createElement("button");
+        const removeButton = document.createElement("button");
         removeButton.type = "button";
         removeButton.textContent = "Remove";
         // remember which closure this button removes

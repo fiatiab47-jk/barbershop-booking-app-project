@@ -4,7 +4,7 @@ async function loadPartial(url, selector) {
     const response = await fetch(url);     // request the partial file
 
     if (!response.ok) {
-        console.error(`Could not load ${url}: ${response.status}`)
+        console.error(`Could not load ${url}: ${response.status}`);
         return;
     }
 
@@ -13,7 +13,7 @@ async function loadPartial(url, selector) {
 }
 
 // Load the shared header and footer into every page
-export async function loadHeaderfooter() {
+export async function loadHeaderFooter() {
     // import.meta.url is the address of ui.mjs (inside /js/
     // "../partials/...") goes up from the /js/ to the project root, then into /partials/
     const headerURL = new URL("../partials/header.html", import.meta.url);
@@ -34,10 +34,10 @@ function setUpHamburger() {
     const nav = document.querySelector(".nav-links");
 
     button.addEventListener('click', ()=>{
-        const isOpen = nav.classList.toggle("open"); //Add or remove the "open" lass
+        const isOpen = nav.classList.toggle("open"); //Add or remove the "open" class
         button.setAttribute("aria-expanded", isOpen); //tells screen readers the state
 
-        // Scroll nav into view when opening on small screen
+        // Scroll nav to the top when opening on small screen
         if (isOpen) {
             // Smoothly scroll the whole page to the top
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -50,11 +50,11 @@ function setUpHamburger() {
 // Turn Open-Meteo's weather code number into words 
 export function describeWeather(code) {
     if (code === 0) return "Clear sky";
-    if (code <= 3) return "Partly cloudly";
+    if (code <= 3) return "Partly cloudy";
     if (code === 45 || code === 48) return "Fog";
     if (code >= 51 && code <= 57) return "Drizzle";
     if (code >= 61 && code <= 67) return "Rain";
-    if (code >= 82 && code <= 82) return "Rain Showers";
+    if (code >= 80 && code <= 82) return "Rain Showers";
     if (code >= 95) return "Thunderstorm";
     return "Cloudy";    // used for any code we don't list
 }
@@ -74,16 +74,16 @@ export function renderWeatherCards(days, selectedDate, container) {
         });
 
         return `
-            <div class="weather-card" ${day.date === selectedDate ? "selected-day" : ""}>
+            <div class="weather-card ${day.date === selectedDate ? "selected-day" : ""}">
                 <h3>${label}</h3>
                 <p>${describeWeather(day.weatherCode)}</p>
-                <p>Max_${Math.round(day.tempMax)}° / Min_${Math.round(day.tempMin)}°C </p>
+                <p>Max ${Math.round(day.tempMax)}° / Min ${Math.round(day.tempMin)}°C </p>
                 <p>Rain Possibility: ${day.rainChance}%</p>
             </div>`;
     }).join("");
 }
 
-// Hightlight the nav link for the page the user is on
+// Highlight the nav link for the page the user is on
 function highlightCurrentPage() {
     // get the file name from address, like "booking.html"
     // if the address ends with "/", use "index.html"
@@ -91,7 +91,7 @@ function highlightCurrentPage() {
     const links = document.querySelectorAll(".nav-links a");
 
     links.forEach(link => {
-        // get the file name form this link's href
+        // get the file name from this link's href
         const linkPage = link.getAttribute("href").split("/").pop();
 
         if (linkPage === currentPage) {
@@ -99,6 +99,20 @@ function highlightCurrentPage() {
             link.setAttribute("aria-current", "page") //tells screen readers too
         }
     });
+}
+
+export function renderTimeSlots(slots, container, emptyMessage) {
+    if (slots.length === 0) {
+        container.innerHTML = `<p>${emptyMessage}</p>`;
+        return;
+    }
+
+    container.innerHTML = slots.map((time) => `
+        <label class="time-slot">
+            <input type="radio" name="time" value="${time}">
+            <span>${time}</span>
+        </label>
+    `).join("");
 }
 
 // Fill in the current year and date this page was  last modified.

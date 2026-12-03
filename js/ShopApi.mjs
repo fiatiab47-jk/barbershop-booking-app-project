@@ -1,5 +1,5 @@
 
-// Helper funtion
+// Helper function
 // Turn a Date object into text like "2026-11-28"
 function formatDate(date) {
     const year = date.getFullYear();
@@ -78,7 +78,7 @@ function addDays(dateString, amount) {
             const data = await response.json();
             const daily = data.daily;   // lists with one item per day
 
-            // Combine the seperate lists into ONE object per day.
+            // Combine the separate lists into ONE object per day.
             // map() goes through each date and uses its position 
             // (i) to pick the matching values.
             return daily.time.map((date, i) => ({

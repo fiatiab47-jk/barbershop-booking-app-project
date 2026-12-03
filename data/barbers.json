@@ -1,27 +1,27 @@
 [
     {
-        "id ": "brb-4k9x",
+        "id": "brb-4k9x",
         "name": "Kwame Mensah",
         "title": "Master Barber",
         "bio": "Specialist in fades and crispy line-ups with a calm, careful style.",
-        "specialities": ["fades", "line-ups"],
+        "specialties": ["fades", "line-ups"],
         "experienceYears": 8,
-        "rating": "4.9",
-        "photo": "images/barbers/",
+        "rating": 4.9,
+        "photo": "images/barbers/barber-1.webp",
         "workingDays": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
         "workingHours": {"start": "09:00", "end": "20:00"},
         "services": ["svc-haircut", "svc-line-up", "svc-cut-beard"],
         "hoursByDay": { "Sun": { "start": "13:00", "end": "18:00" } }
     },
     {
-        "id ": "brb-7m2q",
+        "id": "brb-7m2q",
         "name": "Kojo Boateng",
         "title": "Senior Barber",
-        "bio": "Beard desingn and hot towel shave for a clean classic look.",
-        "specialities": ["beard design", "hot towel shave"],
-        "experienceYears": "6",
-        "rating": "4.8",
-        "photo": "images/barbers/",
+        "bio": "Beard design and hot towel shave for a clean classic look.",
+        "specialties": ["beard design", "hot towel shave"],
+        "experienceYears": 6,
+        "rating": 4.8,
+        "photo": "images/barbers/barber-2.webp",
         "workingDays": ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
         "workingHours": {"start": "10:00", "end": "19:00"},
         "services": ["svc-beard-trim", "svc-hot-shave", "svc-premium"],
@@ -38,7 +38,9 @@
     "photo": "images/barbers/barber-3.webp",
     "workingDays": ["Mon", "Wed", "Fri", "Sat"],
     "workingHours": { "start": "09:00", "end": "17:00" },
-    "services": ["svc-haircut", "svc-kids-cut"]
+    "services": ["svc-haircut", "svc-kids-cut"],
+    "hoursByDay": {}
+    
     },
     {
         "id": "brb-9t5w",
@@ -51,7 +53,8 @@
         "photo": "images/barbers/barber-4.webp",
         "workingDays": ["Mon", "Tue", "Thu", "Fri", "Sat"],
         "workingHours": { "start": "11:00", "end": "19:00" },
-        "services": ["svc-haircut", "svc-ladies-cut", "svc-coloring"]
+        "services": ["svc-haircut", "svc-ladies-cut", "svc-coloring"],
+        "hoursByDay": {}
     },
     {
         "id": "brb-6h3z",

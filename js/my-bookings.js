@@ -1,4 +1,4 @@
-// Import headerfooter
-import { loadHeaderfooter } from "./ui.mjs";
+// Import headerFooter
+import { loadHeaderFooter } from "./ui.mjs";
 
-loadHeaderfooter(); //Inserts shared header and footer
+loadHeaderFooter(); //Inserts shared header and footer

@@ -1,10 +1,10 @@
-// Import headerfooter
-import { loadHeaderfooter, renderWeatherCards } from "./ui.mjs";
+// Import headerFooter
+import { loadHeaderFooter, renderWeatherCards, renderTimeSlots} from "./ui.mjs";
 import ShopApi from "./ShopApi.mjs";
-import { findClosure } from "./storage.mjs";
-import { getHoursForDate, getBarbers, getServices } from "./data.mjs";
+import { findClosure, getBookings } from "./storage.mjs";
+import { getHoursForDate, getBarbers, getServices, getAvailableSlots } from "./data.mjs";
 
-loadHeaderfooter(); //Inserts shared header and footer
+loadHeaderFooter(); //Inserts shared header and footer
 
 const api = new  ShopApi(5.70, -0.30, "GH");
 const serviceBox = document.querySelector("#service-options");
@@ -92,11 +92,31 @@ barberBox.addEventListener("change", (e) => {
     selected.barberId = e.target.value;
 
     const chosen = barbers.find((barber) => barber.id === selected.barberId);
+    if (!chosen) return;    // Stop if no barber matches, instead of crashing
     barberSummary.textContent = `Barber: ${chosen.name}`;
     barberDropdown.open = false;
     // callback: Recheck the day when a barber is changed
     updateDayInfo(selected.date, getSelectedBarber());
 });
+
+//  Available Time Slots
+function showTimeSlots(date, barber) {
+    const timeSlots = document.querySelector("#time-slots");
+    const service = services.find((s) => s.id === selected.serviceId);
+    if (!service || !barber) {
+        timeSlots.innerHTML = "<p>Choose a service and a barber to see available times.</p>";
+        return;
+    }
+
+    // only this barber's bookings on this date matter
+    const booked = getBookings().filter(
+        (bookings) => bookings.barberId === barber.id && bookings.date === date
+    );
+
+    const slots = getAvailableSlots(barber, date, service.durationMinutes, booked);
+    renderTimeSlots(slots, timeSlots, "No times left on this day. Try another day or barber.");
+
+}
 
 
 // Check the chosen date for weather, closures, working hours and holidays
@@ -107,6 +127,7 @@ async function updateDayInfo(date, barber) {
     if (!date) return;      // Nothing to check without a date
 
     message.textContent = "";    // clear the old message
+    selected.time = null;    // the old time may no longer be free
 
     // don't allow dates in the past (typing a date can skip the picker's limit)
     if (date < dateInput.min) {
@@ -116,7 +137,7 @@ async function updateDayInfo(date, barber) {
         return;
     }
 
-    // Weather for the chosen day and the next two days (empty list of none)
+    // Weather for the chosen day and the next two days (empty list if none)
     const days = await api.getWeather(date);
     renderWeatherCards(days, date, weatherCards);
 
@@ -144,6 +165,9 @@ async function updateDayInfo(date, barber) {
         `Public holiday: ${holiday.name}. We may be busy or closed.`
     : "";
 
+    // All the checks passed, so show the free times
+    showTimeSlots(date, barber);
+
 }
 
 // Find the full barber object for the chosen barber ID (or undefined)
@@ -156,6 +180,11 @@ function getSelectedBarber() {
 dateInput.addEventListener("change", () => {
     selected.date = dateInput.value;
     updateDayInfo(selected.date, getSelectedBarber());
+});
+
+// Remember which time was chosen
+document.querySelector("#time-slots").addEventListener("change", (e) => {
+    selected.time = e.target.value;
 });
 
 // Start the page 
