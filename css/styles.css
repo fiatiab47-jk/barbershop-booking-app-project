@@ -217,6 +217,11 @@ form {
     } ;
 }
 
+/* Red border while typing something invalid,
+    green when it is valid
+*/
+input:focus:invalid {border-color: var(--red); }
+input:focus:valid {border-color: lightgreen; }
 
 
 
