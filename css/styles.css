@@ -223,6 +223,30 @@ form {
 input:focus:invalid {border-color: var(--red); }
 input:focus:valid {border-color: lightgreen; }
 
+/* ============================================
+    Booking summary on the confirmation page
+===============================================*/
+#confirmation-details {
+    max-width: 400px;
+    padding: 1rem;
+    border: 1.1px solid var(--dusty-rose);
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow:
+        0 4px 14px rgba(26, 21, 21, 0.53),
+        0 0 0 4px color-mix(in srgb, var(--gray) 25%, transparent);
+        
+    dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: .5rem 1rem;
+        margin: 0;
+    }
+
+    dt {font-weight: 700;}
+    dd {margin: 0;}
+} 
+
 
 
 /* Shared footer */
