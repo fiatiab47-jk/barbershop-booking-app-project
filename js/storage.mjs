@@ -1,10 +1,10 @@
 // Saves and loads data in the browser's localStorage.
 
 
-// Make a unique ID. cypto.randomUUID() only works on  secure pages (https 
+// Make a unique ID. crypto.randomUUID() only works on  secure pages (https 
 // or localhost), so we fall back to a simple random ID when it is missing 
 function makeId() {
-    // uses mordern built-in crypto.randomUUID(). The but last return is a fallback for 
+    // uses modern built-in crypto.randomUUID(). The but last return is a fallback for 
     // browsers that don't have it. It builds an ID from two parts joined with +
     if (crypto.randomUUID)
         return crypto.randomUUID();
@@ -23,8 +23,10 @@ export function getBookings() {
 // Save a new booking. booking is an object with customer's choices
 export function saveBooking(booking) {
     const bookings = getBookings();
-    bookings.push({ id: makeId(), ...booking });    // add a unique ID to the booking
+    const saved = ({ id: makeId(), ...booking });    // add a unique ID to the booking
+    bookings.push(saved);
     localStorage.setItem("bookings", JSON.stringify(bookings));
+    return saved;    // return it so the caller ca use its ID
 }
 
 // Remove a booking by its ID (keeps every booking except that one)

@@ -3,6 +3,8 @@ import { loadHeaderFooter, renderWeatherCards, renderTimeSlots} from "./ui.mjs";
 import ShopApi from "./ShopApi.mjs";
 import { findClosure, getBookings } from "./storage.mjs";
 import { getHoursForDate, getBarbers, getServices, getAvailableSlots } from "./data.mjs";
+import { setupBookingForm } from "./bookingForm.mjs";
+
 
 loadHeaderFooter(); //Inserts shared header and footer
 
@@ -194,6 +196,13 @@ async function init() {
     renderBarbers([], "choose a service first.");
     // blocks past dates in the picker
     dateInput.min = new Date().toLocaleDateString("en-CA");
+
+    setupBookingForm({
+        selected, 
+        getService: (id) => services.find((s) => s.id === id),
+        getBarber: getSelectedBarber,
+        refreshSlots: showTimeSlots
+    });
 
 }
 
