@@ -235,7 +235,7 @@ input:focus:valid {border-color: lightgreen; }
     box-shadow:
         0 4px 14px rgba(26, 21, 21, 0.53),
         0 0 0 4px color-mix(in srgb, var(--gray) 25%, transparent);
-        
+
     dl {
         display: grid;
         grid-template-columns: auto 1fr;
@@ -243,9 +243,46 @@ input:focus:valid {border-color: lightgreen; }
         margin: 0;
     }
 
-    dt {font-weight: 700;}
-    dd {margin: 0;}
+    dt { font-weight: 700; }
+    dd { margin: 0; }
 } 
+
+/*======= Bookings Car ======= */
+.booking-card {
+    max-width: 500px;
+    margin: 0 .5rem 1rem 0;
+    padding: 1rem;
+    border: 1.8px solid var(--gold);
+    border-radius: 12px;
+    color: var(--lavender);
+    background-color: var(--gray);
+    box-shadow: 0 2px 8px rgba(26, 21, 21, 0.99);
+    line-height: 1.7;
+    font-style: italic;
+    font-size: medium;
+    font-weight: 300;
+
+    h2 { margin: 0 0 .2rem; font-size: 1.2rem; }
+    p { margin: .15rem 0; }
+
+    /* old bookings looks faded */
+    &.past { opacity: .6; }  
+
+    button {
+        margin-top: .5rem;
+        padding: .5rem 1rem;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        
+        &:hover {
+            border: 2px solid var(--red);
+            opacity: .90;
+        }
+    }
+}
+
+
 
 
 
