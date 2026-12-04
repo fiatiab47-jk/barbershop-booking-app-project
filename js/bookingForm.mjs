@@ -16,7 +16,6 @@ export function setupBookingForm({selected, getService, getBarber, refreshSlots}
 
     // When "Book Now" is clicked 
     form.addEventListener("submit", (e) => {
-        console.log("submit fired", selected); //temp check
         e.preventDefault(); // Stop the page from reloading
 
         const name = document.querySelector("#customer-name").value;
