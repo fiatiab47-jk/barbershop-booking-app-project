@@ -21,9 +21,14 @@
   to   { opacity: 1; transform: none; }
 }
 
+#time-slots {
+    --slot-delay: 1s;    /* the gap between one slot and the next*/
+}
+
 #time-slots .time-slot span {
   animation: pop-in 0.35s ease-out backwards;
-  animation-delay: calc(var(--i, 0) * 40ms);
+  /* Slot number x1 second, but never more than 4 seconds in total */
+  animation-delay: min(calc(var(--i, 0) * var(--slot-delay)), 5s);
 }
 
 /* Weather and option cards fade in */
