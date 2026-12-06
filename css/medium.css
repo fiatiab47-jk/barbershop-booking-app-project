@@ -14,3 +14,6 @@
         }
     } 
 }
+
+/* Tablet and up: Services in two columns */
+/* #service-options { grid-template-columns: 1fr 1fr; } */

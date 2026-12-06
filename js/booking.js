@@ -33,8 +33,9 @@ const selected = {serviceId: null, barberId: null, date: null, time:null};
 // One template for every service
 function serviceTemplate(service) {
     return `
-        <label class="option-card">
+        <label class="option-card" service-card>
             <input type="radio" name="service" value="${service.id}">
+            <img src="${service.image} alt="Sample of ${service.name}" width="400" height="300" loading="lazy">
             <span class="option-name">${service.name}${service.popular ? " (Popular)" : ""}</span>
             <span>${service.currency} ${service.price} | ${service.durationMinutes} min</span>
             <span>${service.description}</span>
@@ -44,11 +45,15 @@ function serviceTemplate(service) {
 // One template for every barber
 function barberTemplate(barber) {
     return `
-        <label class="option-card">
+        <label class="option-card barber-card">
             <input type="radio" name="barber" value="${barber.id}">
-            <img src="${barber.photo}" alt="" width="80" height="80">
-            <span class="option-name">${barber.name}</span>
-            <span>${barber.title} | ${barber.experienceYears} years| ${barber.rating} rating</span>
+            <div class="card-tex">
+                <span class="option-name">${barber.name}</span>
+                <span>${barber.title}</span>
+                <span>${barber.experienceYears} years of experience</span>
+                <span>${barber.rating} rating</span>
+            </div>
+            <img src="${barber.photo}" alt="Professional portrait of ${barber.name}, ${barber.title}, at the barbershop" width="80" height="80" loading="lazy">
         </label>`;
 }
 

@@ -13,3 +13,23 @@
 #confirmation-details {
     animation: fade-up 4s ease-in-out;
 }
+
+
+/* Time slots pop in one after another; "--i" is set by JavaScript */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to   { opacity: 1; transform: none; }
+}
+
+#time-slots .time-slot span {
+  animation: pop-in 0.35s ease-out backwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+
+/* Weather and option cards fade in */
+.weather-card, .option-card { animation: fade-up 0.4s ease-out backwards; }
+
+/* People who prefer less motion get no animation */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

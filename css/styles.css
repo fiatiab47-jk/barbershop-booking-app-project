@@ -116,112 +116,230 @@ h1, h2, h3 {
     }
 }
 
-form {
-    display: flex;
-    flex-direction: column;
-    gap: .5rem;
-    max-width: 500px;
+/* ===== Booking form =====*/
+#booking-form {
+  width: min(100% - 2rem, 540px);   /* 1rem of space on each side on phones, 640px max on desktop */
+  margin: 1.5rem auto;              /* auto centers it */
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: #fff;
+  border: 1.5px solid var(--lavender);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(26, 26, 26, 0.9);
 
-    input, select, textarea, button {
-        font: inherit;
-        padding: .6rem;
-    }
+  label, legend { font-weight: 450; }
 
-    button[types="submit"] {
-        background-color: var(--gold);
-        color: var(--charcoal);
-        border: none;
-        cursor: pointer;
-    }
+  fieldset { border: 0; padding: 0; margin: 0; }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="date"] {
+    width: 100%;
+    padding: 0.5rem;
+    font: inherit;
+    background-color: var(--cream);
+    border: 1.5px solid var(--gray);
+    border-radius: 10px;
+  }
+
+  button[type="submit"] {
+    padding: 0.9rem;
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    letter-spacing: 10px;
+    background-color: var(--dusty-rose);
+    color: var(--charcoal);
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+
+    &:hover { background-color: var(--gray); color: var(--cream); }
+  }
 }
 
-#clousure-list li {
-    margin-bottom: .4rem;
+#form-errors {
+  color: var(--red);
+  ul { margin: 0; padding-left: 1.2rem; }
 }
 
-/* Dropdown sections for choosing a service or barber */
+/* Holiday or closure message appears in a soft box (only when it has text) */
+#holiday-message:not(:empty) {
+  padding: 0.6rem 0.8rem;
+  background-color: var(--lavender);
+  border-left: 4px solid var(--dusty-rose);
+  border-radius: 8px;
+}
+
+/* ===== Service and barber dropdowns ===== */
 .dropdown {
-    /* border: 1px solid var(--charcoal); */
-    border-radius: 8px;
-    margin-bottom: 1rem;
+  border: 1.5px solid var(--gray);
+  border-radius: 12px;
+  overflow: hidden;
 
-    summary {
-        padding: .75rem;
-        font-weight: 700;
-        cursor: pointer;
-    }
+  summary {
+    padding: 0.4rem 1rem;
+    font-weight: 500;
+    background-color: var(--lavender);
+    cursor: pointer;
+  }
 
-    &[open] summary {
-        border-bottom: 1px solid var(--charcoal);
-    }
+  &[open] summary { border-bottom: 1px solid var(--dusty-rose); }
 
-    > div {
-        padding: .75rem;
-    }
+  > div {
+    display: grid;
+    grid-template-columns: 1fr;   /* one card per row on phones */
+    gap: .5rem;
+    padding: .5rem;
+  }
 }
 
-/* Weather cards for the chosen day and the next two */
+/* ===== Cards for choosing a service or barber ===== */
+.option-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.75rem;
+  background-color: #fff;
+  border: 2px solid var(--lavender);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.3s, transform 0.2s;
+
+  /* The radio is hidden but still works with the keyboard */
+  input[type="radio"] { position: absolute; opacity: 0; }
+
+  &:hover {
+    border-color: var(--dusty-rose);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(26, 26, 26, 0.9);
+  }
+
+  &:has(input:checked) { border-color: var(--dusty-rose); background-color: var(--lavender); }
+  &:has(input:focus-visible) { outline: 2px solid var(--charcoal); }
+
+  img {
+    object-fit: cover;
+    background-color: var(--lavender);   /* shows while a photo is missing */
+    border-radius: 8px;
+  }
+}
+
+/* Service card: photo on top */
+.service-card img { width: 100%; height: auto; }    /* come back to fix this*/
+
+/* Barber card: two equal columns. Text on the left, photo on the right */
+.option-card.barber-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 1rem;
+
+  .card-text { display: flex; flex-direction: column; gap: 0.25rem; }
+  img { width: 100%; height: auto; aspect-ratio: 1; }
+}
+
+/* ===== Weather: two cards per row ===== */
 #weather-cards {
-    display: flex;
-    gap: .5rem;
-    margin: .73rem 0; 
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 0.75rem 0;
 }
 
 .weather-card {
-    flex: 1;
-    padding: .5rem;
-    text-align: center;
-    font-size: .9rem;
-    border: 1px solid var(--charcoal);
-    border-radius: 30px;
-    letter-spacing: 1px;
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+  background-color: var(--lavender);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(26, 26, 26, 0.9);
 
-    h3 {margin: 0 0 0.25rem; font-size: 1rem; }
-    p {margin: .15rem 0; }
+  h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+  p { margin: 0.15rem 0; }
 
-    &.selected-day {
-        border-color: var(--dusty-rose);
-        background-color: #fff;
-    }
+  &.selected-day { background-color: #fff; border-color: var(--dusty-rose); }
 
+  /* A lone last card (the third one) stretches across both columns */
+  &:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
+/* ===== Time slots ===== */
 #time-slots {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: small;
 
-    .time-slot {position: relative;}
+  .time-slot { position: relative; }
+  .time-slot input { position: absolute; opacity: 0; }
 
-    /* hide the radio but keep keyboard use */
-    .time-slot input {
-        position: absolute;
-        opacity: 0;
-    }
-    
-    .time-slot span {
-        display: block;
-        padding: .5rem .9rem;
-        border: 1.5 solid var(--charcoal);
-        border-radius: 8px;
-        cursor: pointer;
-    }
+  .time-slot span {
+    display: block;
+    min-width: 4.5rem;
+    padding: 0.3rem 0.7rem;
+    text-align: center;
+    background-color: var(--gray);
+    color: var(--cream);
+    box-shadow: 0 2px 8px rgb(50, 50, 108);
 
-    .time-slot input:checked + span {
-        background-color: var(--gold);
-        border-color: var(--dusty-rose)
-    } ;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+  }
 
-    .time-slot input:focus-visible + span {
-        outline: 3px solid var(--charcoal)
-    } ;
+  .time-slot:hover span { background-color: var(--lavender); color: var(--gray); transform: translateY(-2px); }
+
+  .time-slot input:checked + span {
+    background-color: var(--gold);
+    color: var(--charcoal);
+    font-weight: 500;
+  }
 }
 
-/* Red border while typing something invalid,
-    green when it is valid
-*/
-input:focus:invalid {border-color: var(--red); }
-input:focus:valid {border-color: lightgreen; }
+/* ===================================
+        Call-to-action button
+===================================== */
+.cta-button {
+  display: inline-block;
+  padding: 0.4rem 1.5rem;
+  background-color: var(--gold);
+  color: var(--charcoal);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  text-decoration: none;        /* removes the underline */
+  border: 2px solid var(--gold);
+  border-radius: 99px;
+  margin: 1rem 0;
+
+  &:hover {
+    background-color: var(--charcoal);
+    color: var(--gold);
+  }
+
+  /* The second button: an outline only */
+  &.secondary {
+    background-color: transparent;
+    color: var(--charcoal);
+    border-color: var(--charcoal);
+
+    &:hover {
+      background-color: var(--charcoal);
+      color: var(--cream);
+    }
+  }
+}
+
+Two buttons side by side, wrapping on small screens
+.cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
 
 /* ============================================
     Booking summary on the confirmation page
@@ -247,7 +365,7 @@ input:focus:valid {border-color: lightgreen; }
     dd { margin: 0; }
 } 
 
-/*======= Bookings Car ======= */
+/*======= Bookings Card ======= */
 .booking-card {
     max-width: 500px;
     margin: 0 .5rem 1rem 0;

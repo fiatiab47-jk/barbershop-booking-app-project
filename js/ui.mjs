@@ -107,8 +107,8 @@ export function renderTimeSlots(slots, container, emptyMessage) {
         return;
     }
 
-    container.innerHTML = slots.map((time) => `
-        <label class="time-slot">
+    container.innerHTML = slots.map((time, index) => `
+        <label class="time-slot" style="--i:${index}">
             <input type="radio" name="time" value="${time}">
             <span>${time}</span>
         </label>
