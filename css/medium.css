@@ -15,5 +15,9 @@
     } 
 }
 
+#popular-services { 
+    grid-template-columns: repeat(3, 1fr); 
+}
+
 /* Tablet and up: Services in two columns */
 /* #service-options { grid-template-columns: 1fr 1fr; } */

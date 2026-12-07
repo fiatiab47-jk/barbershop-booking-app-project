@@ -37,8 +37,8 @@ body {
 main {
     /* Keeps the footer at the bottom */
     flex: 1;
-    /* margin: 0 auto; */
-    /* padding: 1rem; */
+    margin: 0 auto;
+    padding: .5rem;
 }
 
 h1, h2, h3 { 
@@ -50,6 +50,17 @@ h1, h2, h3 {
     width: 100%;
     height: auto;
     display: block;
+}
+
+.og {
+    position: relative;
+}
+
+.cta-button.idx {
+    position: absolute;
+    bottom: 1rem;
+    right: 4%;
+    
 }
 
 /* shared header */
@@ -64,7 +75,7 @@ h1, h2, h3 {
 
     .header-inner {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
         flex-wrap: wrap;
     }
@@ -115,6 +126,90 @@ h1, h2, h3 {
         }
     }
 }
+
+
+/* ===== Home page ===== */
+.intro {
+  max-width: 640px;
+  margin: 1.5rem auto;
+  text-align: center;
+}
+
+.how-it-works,
+.popular {
+  max-width: 900px;
+  margin: 2rem auto;
+  text-align: center;
+}
+
+/* Three numbered steps */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    /* grow, shrink, minimum width */
+    flex: 1 1 250px;
+    display: flex;
+    padding: 5px .5rem;
+    background-color: var(--lavender);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(21, 1, 1, 0.9);
+    counter-increment: step;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+
+    &::before {
+        content: counter(step);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-shrink: 0;
+        width: 1.2rem;
+        height: 1.6rem;
+        font-size: 0.9rem;
+        font-weight: 400;
+        color: var(--charcoal);
+        background-color: var(--dusty-rose);
+        border-radius: 50%;
+
+    }
+  }
+}
+
+/* Popular service cards */
+#popular-services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 420px));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  justify-content: center;
+}
+
+
+.popular-card {
+  padding: 0.75rem;
+  background-color: #fff;
+  border: 2px solid var(--lavender);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(26, 26, 26, 0.9);
+  width: 100%;
+
+  img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    background-color: var(--lavender);
+    border-radius: 8px;
+  }
+  h3 { margin: 0.5rem 0 0.25rem; }
+  p { margin: 0; }
+}
+
 
 /* ===== Booking form =====*/
 #booking-form {

@@ -38,23 +38,42 @@
     <!-- Share header for all pages -->
     <header id="site-header"></header>
 
+    <div class="og">
+        <!-- Responsive og image using <picture> -->
+        <picture class="og-image">
+            <source srcset="images/og-large.webp" media="(min-width: 1024px)">
+    
+            <source srcset="images/og-medium.webp" media="(min-width: 768px)">
+    
+            <img src="images/og-small.webp" alt="Professional barber getting his tools ready for a haircut service." width="675" height="450">
+        </picture>
+        <a href="booking.html" class="cta-button idx">Book Now</a>
+    </div>
     <!-- Main -->
     <main>
-        <div class="og">
-            <!-- Responsive og image using <picture> -->
-            <picture class="og-image">
-                <source srcset="images/og-large.webp" media="(min-width: 1024px)">
-        
-                <source srcset="images/og-medium.webp" media="(min-width: 768px)">
-        
-                <img src="images/og-small.webp" alt="Professional barber getting his tools ready for a haircut service." width="675" height="450">
-            </picture>
-        </div>
         <!-- my-booking. html -->
-        <a href="booking.html" class="cta-button idx">Book Now</a>
 
         <h1>Home</h1>
-        <h2>Welcome to Cut &amp; Co</h2>
+        <section class="intro">
+            <h2>Welcome to Cut &amp; Co</h2>
+            <p>Fresh cuts from barbers who care about the details.</p>
+        </section>
+
+        <section class="how-it-works">
+            <h2>How it works</h2>
+                <ol class="steps">
+                    <li><span><strong>Choose</strong> a service and a barber.</span></li>
+                    <li><span></span><strong>Pick</strong> a date and an available time.</span></li>
+                    <li><span></span><strong>Confirm</strong> your booking and show up fresh.</span></li>
+                </ol>
+        </section>
+
+        <section class="popular">
+            <h2>Popular services</h2>
+            <!-- JavaScript fills this from services.json -->
+            <div id="popular-services"></div>
+            <a href="booking.html" class="cta-button secondary"> See all services</a>
+        </section>
     </main>
 
     <!-- Shared footer loads here -->
