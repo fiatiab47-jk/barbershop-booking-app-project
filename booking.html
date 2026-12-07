@@ -68,8 +68,10 @@
             </fieldset>
 
             <label for="customer-name">Name</label>
-            <input type="text" name="name" id="customer-name" minlength="2" maxlength="60" 
-            autocomplete="name" required>
+            <input type="text" name="name" id="customer-name" 
+            pattern="\p{L}+( \p{L}+)*"
+            title="Use letters and single spaces only, like Jojo Kohn."
+            minlength="2" maxlength="50" autocomplete="name" required>
 
             <label for="customer-phone">Phone</label>
             <input type="tel" name="phone" id="customer-phone" pattern="[+]?[0-9]{9,15}" 

@@ -41,7 +41,7 @@ function fillBarberOptions() {
 function renderClosures() {
     list.innerHTML = "";    // Clear old list
 
-    const closures = getClosures().sort((a, b) => a.date.localCompare(b.date));
+    const closures = getClosures().sort((a, b) => a.date.localeCompare(b.date));
 
     if (closures.length === 0){
         list.innerHTML = "<li>No closures saved.</li>";
