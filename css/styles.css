@@ -39,6 +39,7 @@ main {
     flex: 1;
     margin: 0 auto;
     padding: .5rem;
+    width: 100%;
 }
 
 h1, h2, h3 { 
@@ -212,8 +213,9 @@ h1, h2, h3 {
 
 
 /* ===== Booking form =====*/
-#booking-form {
-  width: min(100% - 2rem, 540px);   /* 1rem of space on each side on phones, 640px max on desktop */
+#booking-form,
+#closure-form {
+  width: min(100% - 2rem, 640px);   /* 1rem of space on each side on phones, 640px max on desktop */
   margin: 1.5rem auto;              /* auto centers it */
   padding: 1.25rem;
   display: flex;
@@ -230,13 +232,19 @@ h1, h2, h3 {
 
   input[type="text"],
   input[type="tel"],
-  input[type="date"] {
+  input[type="date"],
+  select,
+  textarea {
     width: 100%;
     padding: 0.5rem;
     font: inherit;
     background-color: var(--cream);
     border: 1.5px solid var(--gray);
     border-radius: 10px;
+  }
+
+  textarea {
+    resize: vertical;
   }
 
   button[type="submit"] {
@@ -269,6 +277,7 @@ h1, h2, h3 {
 
 /* ===== Service and barber dropdowns ===== */
 .dropdown {
+    min-width: 0;
   border: 1.5px solid var(--gray);
   border-radius: 12px;
   overflow: hidden;
@@ -284,7 +293,7 @@ h1, h2, h3 {
 
   > div {
     display: grid;
-    grid-template-columns: 1fr;   /* one card per row on phones */
+    grid-template-columns: minmax(0, 1fr);   /* one card per row on phones */
     gap: .5rem;
     padding: .5rem;
   }
@@ -292,6 +301,7 @@ h1, h2, h3 {
 
 /* ===== Cards for choosing a service or barber ===== */
 .option-card {
+    min-width: 0;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -316,6 +326,7 @@ h1, h2, h3 {
   &:has(input:focus-visible) { outline: 2px solid var(--charcoal); }
 
   img {
+    max-width: 100%;
     object-fit: cover;
     background-color: var(--lavender);   /* shows while a photo is missing */
     border-radius: 8px;
@@ -323,12 +334,12 @@ h1, h2, h3 {
 }
 
 /* Service card: photo on top */
-.service-card img { width: 100%; height: auto; }    /* come back to fix this*/
+.service-card img { width: 100%; height: 110px; }    /* come back to fix this*/
 
 /* Barber card: two equal columns. Text on the left, photo on the right */
 .option-card.barber-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: 1rem;
 
@@ -429,7 +440,7 @@ h1, h2, h3 {
   }
 }
 
-Two buttons side by side, wrapping on small screens
+/* Two buttons side by side, wrapping on small screens */
 .cta-group {
   display: flex;
   flex-wrap: wrap;
@@ -460,9 +471,25 @@ Two buttons side by side, wrapping on small screens
     dd { margin: 0; }
 } 
 
-/*======= Bookings Card ======= */
+/* ========== My Bookings Page =========== */
+#bookings-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 340px));
+    justify-content: center;
+    max-width: 1100px;
+    margin: 1rem auto;
+
+    &:not(:has(.booking-card)) {
+        display: block;
+        text-align: center;
+    }
+}
+
+
+/*
+======= Bookings Card ======= 
+*/
 .booking-card {
-    max-width: 500px;
     margin: 0 .5rem 1rem 0;
     padding: 1rem;
     border: 1.8px solid var(--gold);
@@ -496,7 +523,58 @@ Two buttons side by side, wrapping on small screens
 }
 
 
+/* ===== Staff closures page ===== */
 
+/* "Saved closures" heading and list line up with the form */
+#closure-form ~ h2,
+#closure-list {
+  width: min(100% - 2rem, 540px);   /* the same width as your form (540px) */
+  margin-inline: auto;
+}
+
+#closure-form ~ h2 { margin-top: 2rem; }
+
+/* "Closure saved." message under the button */
+#closure-message {
+  margin: 0;
+  min-height: 1.2em;     /* keeps the space reserved so the layout doesn't jump */
+  font-weight: 700;
+}
+
+/* One card per saved closure, with the Remove button on the right */
+#closure-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background-color: #fff;
+    border: 2px solid var(--lavender);
+    border-left: 6px solid var(--dusty-rose);   /* an accent bar on the left */
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(26, 26, 26, 0.25);
+  }
+
+  button {
+    flex-shrink: 0;
+    padding: 0.45rem 0.9rem;
+    color: #fff;
+    background-color: var(--red);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+
+    &:hover { opacity: 0.85; }
+    &:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
+  }
+}
 
 
 /* Shared footer */
