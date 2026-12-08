@@ -60,6 +60,11 @@ export function setupBookingForm({selected, getService, getBarber, refreshSlots}
             phone: phone.trim()
         });
 
+        if(!saved) {
+            errorBox.textContent = "Sorry, we couldn't save your booking. Your browser may be blocking storage, Please try again.";
+            return;
+        }
+
         // Go to the confirmation page and pass the booking ID in the address
         window.location.href = `confirmation.html?id=${saved.id}`;
 

@@ -373,6 +373,13 @@ h1, h2, h3 {
   &:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
+.weather-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: .9rem;
+    text-align: center;
+}
+
 /* ===== Time slots ===== */
 #time-slots {
   display: flex;

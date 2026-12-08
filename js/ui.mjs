@@ -63,7 +63,7 @@ export function describeWeather(code) {
 export function renderWeatherCards(days, selectedDate, container) {
     if (days.length === 0) {
         // No forecast available, so show nothing
-        container.innerHTML = "";
+        container.innerHTML = `<p class="weather-note">Weather forecast isn't available for this date right now.</p>`;
         return;
     }
 
