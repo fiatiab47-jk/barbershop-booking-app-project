@@ -7,7 +7,7 @@
     --gray: #1e2427;
     --font-heading: "oswald", sans-serif;
     --font-body: "Ubuntu", sans-serif;
-    --dusty-rose: #d37994;
+    --dusty-rose: #da8da4;
     --lavender: #E6E6FA;
 
 }
@@ -253,7 +253,6 @@ h1, h2, h3 {
     font-size: 1.15rem;
     letter-spacing: 10px;
     background-color: var(--dusty-rose);
-    color: var(--charcoal);
     border: 0;
     border-radius: 10px;
     cursor: pointer;
@@ -642,7 +641,8 @@ h1, h2, h3 {
             height: auto;
         }
 
-        .git {
+        .git, .fB,
+        .X, .lI  {
         background: var(--lavender);
         border-radius: 999px; 
         padding: 4px 2px 0px;
