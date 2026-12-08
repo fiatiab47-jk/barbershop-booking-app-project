@@ -197,6 +197,14 @@ document.querySelector("#time-slots").addEventListener("change", (e) => {
 // Start the page 
 async function init() {
     [services, barbers] = await Promise.all([getServices(), getBarbers()]);
+
+    //If either list is empty, the files didn't load (data.mjs returns [] on a failure)
+    if (services.length === 0 || barberSummary.length === 0) {
+        document.querySelector("#form-errors").textContent = 
+            "Sorry, we couldn't load our services right now. Please Refresh the page or try again later.";
+        return;   // nothing to book.  
+    }
+
     renderServices();
     renderBarbers([], "choose a service first.");
     // blocks past dates in the picker
