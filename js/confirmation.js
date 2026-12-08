@@ -2,7 +2,6 @@
 import { loadHeaderFooter } from "./ui.mjs";
 import { getBookings } from "./storage.mjs";
 import { getBarbers, getServices } from "./data.mjs";
-import { setupBookingForm } from "./bookingForm.mjs";
 
 loadHeaderFooter(); //Inserts shared header and footer
 
