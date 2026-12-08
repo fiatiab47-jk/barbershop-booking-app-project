@@ -35,7 +35,7 @@ function serviceTemplate(service) {
     return `
         <label class="option-card" service-card>
             <input type="radio" name="service" value="${service.id}">
-            <img src="${service.image} alt="Sample of ${service.name}" width="400" height="300" loading="lazy">
+            <img src="${service.image}" alt="Sample of ${service.name}" width="300" height="300" loading="lazy">
             <span class="option-name">${service.name}${service.popular ? " (Popular)" : ""}</span>
             <span>${service.currency} ${service.price} | ${service.durationMinutes} min</span>
             <span>${service.description}</span>
